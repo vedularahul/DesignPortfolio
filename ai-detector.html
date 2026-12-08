@@ -39,6 +39,8 @@ figure.phone{max-width:190px;margin:2rem 0}
 .mininums div:last-child{border-right:0}
 .mininums b{display:block;font-size:1.9rem;font-weight:800;letter-spacing:-.035em;color:var(--hit);line-height:1}
 .mininums span{font-family:var(--pixel);font-size:.55rem;color:var(--ink-faint);letter-spacing:.07em;display:block;margin-top:.55rem;line-height:1.7}
+.deck__btn{font:inherit;cursor:pointer;border:2px solid var(--ink);color:var(--ink);background:var(--paper-lift);padding:.14rem .6rem}
+.deck__btn:hover{background:var(--ink);color:var(--paper-lift)}
 </style>
 </head>
 <body>
@@ -73,6 +75,13 @@ figure.phone{max-width:190px;margin:2rem 0}
     <div><b>~920K</b><span>AI DETECTION SCANS</span></div>
     <div><b>6×</b><span>JUMP IN DAILY REGISTRATIONS</span></div>
     <div><b>~41%</b><span>IMPROVED CONVERSION RATE</span></div>
+  </div>
+
+  <div class="deck">
+    <div class="deck__frame">
+      <iframe id="deckFrame" title="AI Detector case study deck" loading="lazy" allowfullscreen src="ai-detector-deck.html"></iframe>
+    </div>
+    <p class="deck__bar"><span class="blink">&#9654;</span> USE THE BUTTONS OR YOUR ARROW KEYS<button type="button" class="deck__btn" data-dir="-1" aria-label="Previous slide">&larr;</button><button type="button" class="deck__btn" data-dir="1" aria-label="Next slide">&rarr;</button><a class="out" href="ai-detector-deck.html" target="_blank" rel="noopener">OPEN FULL SCREEN</a></p>
   </div>
 
   <main class="cs">
@@ -180,7 +189,7 @@ figure.phone{max-width:190px;margin:2rem 0}
       <p>AI Detection became a major acquisition route for Paperpal. The editor experience brought detection closer to the document and its next steps, while the broader results showed growing reach.</p>
       <div class="mininums">
         <div><b>~7%</b><span>INCREASE IN TOFU</span></div>
-        <div><b>~2×</b><span>HIGHER CONVERSION</span></div>
+        <div><b>~1.4×</b><span>HIGHER CONVERSION, EDITOR VERSUS LANDING PAGE</span></div>
       </div>
       <p class="quiet" style="margin-top:1.6rem;max-width:80ch">Figures are from Paperpal's own analytics over the period. The signup result combines two interventions that were run together, so neither can be credited on its own.</p>
     </section>
@@ -211,6 +220,32 @@ figure.phone{max-width:190px;margin:2rem 0}
   </footer>
 
 </div>
+<script>
+/* Deck controls. The deck lives in a same-origin iframe, so the buttons and
+   the arrow keys hand a key press to it. Arrow keys work while the pointer is
+   over the deck or after a button click, so normal page scrolling is untouched. */
+(function(){
+  var f=document.getElementById("deckFrame");
+  if(!f)return;
+  function send(key){
+    try{
+      var w=f.contentWindow;
+      w.focus();
+      w.dispatchEvent(new w.KeyboardEvent("keydown",{key:key,bubbles:true,cancelable:true}));
+    }catch(e){}
+  }
+  var armed=false;
+  Array.prototype.forEach.call(document.querySelectorAll(".deck__btn"),function(b){
+    b.addEventListener("click",function(){armed=true;send(b.getAttribute("data-dir")==="1"?"ArrowRight":"ArrowLeft")});
+  });
+  f.addEventListener("mouseenter",function(){armed=true;try{f.contentWindow.focus()}catch(e){}});
+  f.addEventListener("mouseleave",function(){armed=false});
+  document.addEventListener("keydown",function(e){
+    if(!armed||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();send(e.key)}
+  });
+})();
+</script>
 <script src="resume-gate.js" defer></script>
 </body>
 </html>
