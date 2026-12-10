@@ -40,6 +40,9 @@ body{
     linear-gradient(to right,var(--grid) 1px,transparent 1px),
     linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
   background-size:var(--cell) var(--cell);
+  /* anchored at centre so the wrap's edges sit on ruled lines — must
+     match style.css, and --wrap must stay 24 + 48k for that to hold */
+  background-position:50% 0;
   color:var(--ink);
   font-family:var(--sans);
   font-size:17px;
@@ -49,7 +52,7 @@ body{
 a{color:inherit}
 :focus-visible{outline:3px solid var(--hit);outline-offset:3px}
 
-.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.wrap{width:min(1176px,100% - 2.5rem);margin-inline:auto}
 
 /* ── masthead ───────────────────────────────────────────────────── */
 .masthead{
