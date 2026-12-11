@@ -49,7 +49,7 @@
   --pixel:"Silkscreen",ui-monospace,"Courier New",monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:5.2rem}
 body{
   margin:0;
   background-color:var(--paper);
@@ -86,7 +86,16 @@ a{color:inherit}
 }
 
 /* masthead */
-.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding-block:1.4rem;flex-wrap:wrap}
+/* The header is sticky on every page. Nothing on the site sits outside
+   .wrap, so a wrap-width band is enough: content never scrolls through
+   the gutters, and the ruled paper carries on either side of it. */
+.masthead{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:1.5rem;padding-block:1.1rem;flex-wrap:wrap;
+  background:var(--paper);
+  box-shadow:0 1px 0 var(--grid-strong);
+}
 .mark{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none}
 .mark span{color:var(--ink-faint)}
 .masthead nav{display:flex;gap:1.6rem;font-size:.95rem;flex-wrap:wrap;row-gap:.2rem}

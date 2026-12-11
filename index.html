@@ -56,9 +56,11 @@ a{color:inherit}
 
 /* ── masthead ───────────────────────────────────────────────────── */
 .masthead{
-  position:relative;z-index:6;
+  position:sticky;top:0;z-index:50;
+  background:var(--paper);
+  box-shadow:0 1px 0 var(--grid-strong);
   display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;
-  padding-block:1.4rem;flex-wrap:wrap;
+  padding-block:1.1rem;flex-wrap:wrap;
 }
 .mark{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none}
 .mark span{color:var(--ink-faint)}
