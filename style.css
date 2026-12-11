@@ -191,7 +191,7 @@ a{color:inherit}
   counter-increment:sec;
   display:grid;
   grid-template-columns:[rail] var(--rail) [gut] var(--gut) [col] minmax(0,1fr) [end];
-  padding-block:calc(var(--cell)*3);
+  padding-block:calc(var(--cell)*2);
   border-top:1px solid var(--grid-strong);
   row-gap:0;
 }
@@ -293,6 +293,12 @@ figure.w-phone > img,figure.w-phone > .shot{max-width:var(--w-phone)}
 .mininums div:last-child{border-right:0}
 .mininums b{display:block;font-size:1.9rem;font-weight:800;letter-spacing:-.035em;color:var(--hit);line-height:1}
 .mininums span{font-family:var(--pixel);font-size:.55rem;color:var(--ink-faint);letter-spacing:.07em;display:block;margin-top:.55rem;line-height:1.7}
+
+/* The section's padding is the whole gap between one section and the
+   next. A trailing figure, pull quote, deck or row would otherwise add
+   its own bottom margin on top, which is why some gaps ran 50% wider
+   than others. Declared here so it beats those rules on source order. */
+.cs section > *:last-child{margin-bottom:0}
 
 /* ── footer ────────────────────────────────────────────────────────── */
 footer{border-top:2px solid var(--ink);padding-block:2.5rem 3.5rem;margin-top:var(--cell)}

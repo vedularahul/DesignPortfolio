@@ -318,7 +318,7 @@ h3 {
   display:grid;
   grid-template-columns:.65fr 1.35fr;
   gap:5%;
-  padding-block:clamp(62px,8vw,124px);
+  padding-block:clamp(31px,4vw,62px);
 }
 .opener h2 {
   margin-bottom:25px;
@@ -349,7 +349,7 @@ h3 {
   background:#efeeea;
 }
 .chapter {
-  padding-block:clamp(65px,7.6vw,118px);
+  padding-block:clamp(33px,3.8vw,59px);
 }
 .section-head {
   display:grid;
@@ -938,7 +938,7 @@ dialog img {
     font-size:11px;
   }
   .chapter,.opener {
-    padding-block:51px;
+    padding-block:26px;
   }
   .opener,.section-head,.asset-section,.closing-grid,.margin-note {
     grid-template-columns:1fr;
