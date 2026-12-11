@@ -537,7 +537,9 @@ body:has(.hud) .masthead{padding-bottom:14px}
   .shots-2 > div:nth-child(2) > img{grid-area:1/2}
   .shots-2 > div:nth-child(2) > .shot-note{grid-area:2/2}
 }
-.shots-2 img{width:100%;height:auto;max-width:none;border:2px solid var(--ink)}
+/* never scale a shot past its own pixels: these are phone captures and
+   stretching one to fill the column is what makes it look soft */
+.shots-2 img{width:auto;height:auto;max-width:100%;justify-self:center;border:2px solid var(--ink)}
 .shots-2 .shot-note{margin:0;max-width:none;font-size:.88rem;line-height:1.5;color:var(--ink-faint)}
 .cs.themed section .shots-2 img{
   border:0;background:var(--plate,var(--p-paper));
