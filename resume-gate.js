@@ -217,3 +217,31 @@
     if (a) open(e);
   });
 })();
+
+/* ── Sticky header state ────────────────────────────────────────────────
+   Lives here because every page on the site already loads this file, so
+   the header needs no extra request and no markup change. It only adds a
+   class; the look is in style.css (and index.html's own copy).
+
+   The header carries no background at rest, so the ruled paper runs
+   through it and it sits in the page rather than on top of it. Past a few
+   pixels of scroll there is content underneath, so it takes on the paper
+   band and a hairline. Reads are batched into a frame, and the listener
+   is passive, so this costs nothing while scrolling. */
+(function () {
+  var header = document.querySelector(".masthead");
+  if (!header) return;
+  var queued = false;
+  function sync() {
+    queued = false;
+    header.classList.toggle("is-stuck", window.scrollY > 4);
+  }
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(sync);
+  }
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  sync();   // a reload partway down the page starts in the right state
+})();

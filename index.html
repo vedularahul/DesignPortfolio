@@ -57,10 +57,16 @@ a{color:inherit}
 /* ── masthead ───────────────────────────────────────────────────── */
 .masthead{
   position:sticky;top:0;z-index:50;
-  background:var(--paper);
-  box-shadow:0 1px 0 var(--grid-strong);
+  /* transparent until the page moves — see style.css for the reasoning */
+  background:transparent;
+  box-shadow:none;
+  transition:background-color .18s ease, box-shadow .18s ease;
   display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;
   padding-block:1.1rem;flex-wrap:wrap;
+}
+.masthead.is-stuck{
+  background:var(--paper);
+  box-shadow:0 1px 0 var(--grid-strong);
 }
 .mark{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none}
 .mark span{color:var(--ink-faint)}

@@ -93,6 +93,15 @@ a{color:inherit}
   position:sticky;top:0;z-index:50;
   display:flex;align-items:baseline;justify-content:space-between;
   gap:1.5rem;padding-block:1.1rem;flex-wrap:wrap;
+  /* At rest the header has no background of its own, so the ruled paper
+     runs straight through it and it reads as part of the page. It only
+     becomes a band once there is content to cover. resume-gate.js adds
+     .is-stuck past the first few pixels of scroll. */
+  background:transparent;
+  box-shadow:none;
+  transition:background-color .18s ease, box-shadow .18s ease;
+}
+.masthead.is-stuck{
   background:var(--paper);
   box-shadow:0 1px 0 var(--grid-strong);
 }
