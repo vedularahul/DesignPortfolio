@@ -1153,3 +1153,56 @@ dialog img {
     gap:25px;
   }
 }
+
+/* ──────────────────────────────────────────────────────────────────────
+   Portfolio site header.
+   This page can't load the portfolio's own style.css: both stylesheets
+   define body, a, h1-h3, figure and img, and they would fight. So the
+   header is rebuilt here, namespaced .rv-* and setting every property it
+   needs outright, which keeps it sealed off from the case study's styles
+   in both directions. Tokens mirror the portfolio's style.css. Change
+   them together.
+   ────────────────────────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap");
+
+.rv-bar{
+  --rv-paper:#E8EAE1;
+  --rv-ink:#16190F;
+  --rv-soft:#5C6152;
+  --rv-faint:#8D9283;
+  --rv-hit:#C8322A;
+  --rv-grid:rgba(22,25,15,.075);
+  background-color:var(--rv-paper);
+  background-image:
+    linear-gradient(to right,var(--rv-grid) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--rv-grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  background-position:50% 0;
+  color:var(--rv-ink);
+  font-family:"Archivo",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  border-bottom:2px solid var(--rv-ink);
+}
+.rv-bar__in{
+  width:min(1176px,100% - 2.5rem);
+  margin-inline:auto;
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:1.5rem;flex-wrap:wrap;padding-block:1.1rem;
+}
+.rv-mark{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none;color:var(--rv-ink)}
+.rv-mark span{color:var(--rv-faint);font-weight:400}
+.rv-nav{display:flex;gap:.2rem 1.6rem;font-size:.95rem;flex-wrap:wrap}
+.rv-nav a{color:var(--rv-soft);text-decoration:none}
+.rv-nav a:hover{color:var(--rv-ink);text-decoration:underline;text-underline-offset:4px}
+.rv-bar a:focus-visible{outline:3px solid var(--rv-hit);outline-offset:3px}
+
+/* with the byline gone, the section nav leads the dark bar rather than
+   sitting flush right against an empty left half */
+.site-header .mast nav{margin-left:0}
+
+@media(max-width:620px){
+  .rv-bar__in{width:calc(100% - 38px);padding-block:.8rem;gap:.5rem}
+  .rv-nav{gap:.2rem 1rem;font-size:.88rem}
+  .rv-mark span{display:none}
+}
