@@ -101,11 +101,12 @@
   rail.appendChild(ship);
 
   var marks = sections.map(function (sec, i) {
-    var name = sec.querySelector(".eyebrow, .side-title");
+    var name = sec.querySelector(".eyebrow, .side-title, h2");
     var text = name ? name.textContent.replace(/^\s*\d+\s*\/\s*/, "").trim() : "Section " + (i + 1);
+    if (!sec.id) sec.id = "sec-" + (i + 1);   /* so the link works without JS too */
     var a = document.createElement("a");
     a.className = "hud__mark";
-    a.href = sec.id ? "#" + sec.id : "#";
+    a.href = "#" + sec.id;
     a.title = text;
     a.setAttribute("aria-label", text);
     a.style.left = ((i + 0.5) / sections.length * 100) + "%";
