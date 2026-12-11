@@ -519,3 +519,59 @@ body:has(.hud) .masthead{padding-bottom:14px}
 .cs.themed section:nth-of-type(n+5):last-of-type .deck__bar,
 .cs.themed section:nth-of-type(2) .deck__cap,
 .cs.themed section:nth-of-type(n+5):last-of-type .deck__cap{color:rgba(241,242,236,.55)}
+
+/* Two screenshots side by side, each with its own note underneath. For a
+   shot too tall to sit alone in the column without stranding the space
+   beside it. */
+.cs section > figure > .shots-2{
+  grid-column:col;display:grid;grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto;
+  column-gap:clamp(16px,2.2vw,32px);row-gap:.8rem;align-items:start;
+}
+/* the two shots share a row and the two notes share the next one, so the
+   notes keep a common baseline even when the crops differ in height */
+.shots-2 > div{display:contents}
+@media (min-width:721px){
+  .shots-2 > div:nth-child(1) > img{grid-area:1/1}
+  .shots-2 > div:nth-child(1) > .shot-note{grid-area:2/1}
+  .shots-2 > div:nth-child(2) > img{grid-area:1/2}
+  .shots-2 > div:nth-child(2) > .shot-note{grid-area:2/2}
+}
+.shots-2 img{width:100%;height:auto;max-width:none;border:2px solid var(--ink)}
+.shots-2 .shot-note{margin:0;max-width:none;font-size:.88rem;line-height:1.5;color:var(--ink-faint)}
+.cs.themed section .shots-2 img{
+  border:0;background:var(--plate,var(--p-paper));
+  padding:clamp(12px,1.6vw,24px);border-radius:14px;box-shadow:var(--plate-shadow);
+}
+@media (max-width:720px){
+  .cs section > figure > .shots-2{grid-template-columns:1fr;grid-template-rows:none}
+}
+
+/* Deck bar affordances.
+   On the AI Detector the deck is a local, same-origin iframe, so its
+   arrows are real buttons the page can drive. Every other deck is a
+   cross-origin Figma embed, which the page is not allowed to control,
+   and there the arrows are only keycap labels saying which keys to
+   press. Both were drawn as a bordered, filled box, so the labels read
+   as buttons that do nothing when clicked. The keycap is now clearly a
+   key glyph, and Open full screen is drawn as the action it is. */
+.deck__bar kbd{
+  border:0;background:none;padding:0 .1rem;
+  color:var(--ink-faint);font-weight:700;letter-spacing:0;
+}
+.deck__bar .out{
+  border:2px solid var(--hit);border-bottom-width:2px;
+  padding:.3rem .6rem;text-decoration:none;
+}
+.deck__bar .out:hover,.deck__bar .out:focus-visible{background:var(--hit);color:var(--paper-lift)}
+.cs.themed section:nth-of-type(2) .deck__bar .out,
+.cs.themed section:nth-of-type(n+5):last-of-type .deck__bar .out{
+  border-color:#E8A49F;color:#E8A49F}
+.cs.themed section:nth-of-type(2) .deck__bar .out:hover,
+.cs.themed section:nth-of-type(n+5):last-of-type .deck__bar .out:hover{
+  background:#E8A49F;color:var(--ink)}
+
+/* A headline that sets its own break needs the measure out of the way,
+   or the 17ch cap wraps it again and the break adds a line instead of
+   shaping one. */
+.cs-head h1:has(br){max-width:none}
