@@ -65,7 +65,7 @@
     <section>
       <h2>What the learners said</h2>
       <p>We interviewed learners about the existing experience. Five themes came back, and every one of them is about orientation rather than content.</p>
-      <ul>
+      <ul class="cols2">
         <li>They want to see how they are performing and where they stand relative to peers or to some standard.</li>
         <li>They want help with what to accomplish immediately, plus a glimpse of progress.</li>
         <li>They want the motivational nudges to live inside the platform. One learner pointed out that a Skillup email kept cheering them on, but inside the portal there was nothing.</li>
@@ -75,7 +75,7 @@
       <p>One learner described the space as empty, dull, boring, and said a portal has to be inviting enough to come back to. That line did more for the redesign than any metric.</p>
 
       <figure class="w-full">
-        <img src="img/pdp/pdp-survey.webp" width="1340" height="520" loading="lazy" alt="Learner survey results: 40 per cent of sequential PGP learners are missing the welcome class, of which 48 per cent are not aware of its schedule; 58 per cent of sequential learners drop off after the welcome class, and learners are actively learning but not submitting their project." />
+        <img src="img/pdp/pdp-survey.webp" width="4320" height="1809" loading="lazy" alt="Learner survey results: 40 per cent of sequential PGP learners are missing the welcome class, of which 48 per cent are not aware of its schedule; 58 per cent of sequential learners drop off after the welcome class, and learners are actively learning but not submitting their project." />
         <figcaption>The survey, as it was presented to the team. The second column is the part that changed the brief.</figcaption>
       </figure>
     </section>
@@ -83,12 +83,13 @@
     <section>
       <h2>What the data said</h2>
       <p>Support tickets, normalised per 1,000 monthly active users, clustered around project extensions, class registration, upcoming class schedules, project evaluation status, project guidance and samples, and course unlock criteria.</p>
-      <p>Read as a group, the majority of them are discoverability problems. People weren't raising tickets because the platform couldn't do something; they were raising tickets because they couldn't find where it did it. That makes the ticket queue a design metric.</p>
-      <p>The learner survey was blunter. <b>48%</b> of learners weren't aware of the welcome class schedule. <b>40%</b> of sequential PGP learners were missing the welcome class entirely. And <b>58%</b> of sequential learners dropped off after it. A meaningful share were actively learning but never submitting their project.</p>
-      <p class="pull">A support queue full of “where is it?” is a design backlog wearing a different hat.</p>
+      <div class="cols2">
+        <p>Read as a group, the majority of them are discoverability problems. People weren't raising tickets because the platform couldn't do something; they were raising tickets because they couldn't find where it did it. That makes the ticket queue a design metric.</p>
+        <p>The learner survey was blunter. <b>48%</b> of learners weren't aware of the welcome class schedule. <b>40%</b> of sequential PGP learners were missing the welcome class entirely. And <b>58%</b> of sequential learners dropped off after it. A meaningful share were actively learning but never submitting their project.</p>
+      </div>
 
       <figure class="w-full">
-        <img src="img/pdp/pdp-data.webp" width="1340" height="770" loading="lazy" alt="Support ticket analysis per 1,000 monthly active users, listing program extension, extension of project, course completion and unlock criteria, class registration, project evaluation status, upcoming class schedule, project guidance and samples, other class access, exam voucher and inside or outside policy, with a pie chart of the same distribution." />
+        <img src="img/pdp/pdp-data.webp" width="3725" height="2121" loading="lazy" alt="Support ticket analysis per 1,000 monthly active users, listing program extension, extension of project, course completion and unlock criteria, class registration, project evaluation status, upcoming class schedule, project guidance and samples, other class access, exam voucher and inside or outside policy, with a pie chart of the same distribution." />
         <figcaption>Tickets per 1,000 monthly active users. Read together, most of these are people failing to find a thing the platform already did.</figcaption>
       </figure>
     </section>
@@ -96,7 +97,7 @@
     <section>
       <h2>Four problems worth solving</h2>
       <p>Everything above collapsed into four buckets, and the rest of the work addresses them one at a time.</p>
-      <ul>
+      <ul class="cols2">
         <li><b>Navigation and discoverability</b>: too many steps to reach actual learning, and patterns like tabs that had stopped scaling.</li>
         <li><b>Class attendance</b>: deadlines and schedules that weren't obvious, and nothing surfaced upfront.</li>
         <li><b>Completion through project submission</b>: learners needing to go through the support team before they could even submit.</li>
@@ -104,17 +105,12 @@
       </ul>
 
       <figure class="w-full">
-        <div class="shots shots-2">
-          <div>
-            <img src="img/pdp/pdp-buckets.webp" width="1340" height="790" loading="lazy" alt="Four identified problem buckets: UX gaps, learning insights, peer to peer collaboration, and completion, each with supporting findings." />
-            <p class="shot-note">Everything from the interviews, the survey and the ticket queue, sorted into four buckets.</p>
-          </div>
-          <div>
-            <img src="img/pdp/pdp-understanding.webp" width="1340" height="660" loading="lazy" alt="The four buckets restated as design problems, numbered navigation and discoverability, UX gaps for class attendance, completion guided by project submission, and peer to peer collaboration, beside a screenshot of the old design." />
-            <p class="shot-note">Restated as four design problems, each one addressed in turn below.</p>
-          </div>
-        </div>
-        <figcaption>The buckets are the structure of the rest of this page.</figcaption>
+        <img src="img/pdp/pdp-buckets.webp" width="3792" height="2197" loading="lazy" alt="Four identified problem buckets: UX gaps, learning insights, peer to peer collaboration, and completion, each with supporting findings." />
+        <figcaption>Everything from the interviews, the survey and the ticket queue, sorted into four buckets.</figcaption>
+      </figure>
+      <figure class="w-full">
+        <img src="img/pdp/pdp-understanding.webp" width="3741" height="1774" loading="lazy" alt="The four buckets restated as design problems, numbered navigation and discoverability, UX gaps for class attendance, completion guided by project submission, and peer to peer collaboration, beside a screenshot of the old design." />
+        <figcaption>Restated as four design problems. They are the structure of the rest of this page.</figcaption>
       </figure>
     </section>
 
@@ -130,17 +126,12 @@
       </figure>
 
       <figure class="w-full">
-        <div class="shots shots-2">
-          <div>
-            <img src="img/pdp/pdp-learning-section.webp" width="1340" height="1310" loading="lazy" alt="An annotated breakdown of the learning section: the programme name highlighted at the top with the cohort beneath it, validity, programme outline and the prerequisites and courses toggle stacked top right, and the active course scrolled to by default." />
-            <p class="shot-note">Why each thing sits where it does: programme name on top, cohort under it, validity and outline top right, and the page opening on the active course rather than the first one.</p>
-          </div>
-          <div>
-            <img src="img/pdp/pdp-course-card.webp" width="1340" height="820" loading="lazy" alt="An annotated breakdown of the course card, marking the secondary action card on the left, the primary action card on the right, and a fourth notch top right for the skills and certificates unlocked by completing the course." />
-            <p class="shot-note">And the card itself: a secondary action, a primary action, and a notch for what completing it unlocks. Clicking the card goes to the default state, not a specific one.</p>
-          </div>
-        </div>
-        <figcaption>The thinking behind the card, which is the unit the whole page is built from.</figcaption>
+        <img src="img/pdp/pdp-learning-section.webp" width="3723" height="2877" loading="lazy" alt="An annotated breakdown of the learning section: the programme name highlighted at the top with the cohort beneath it, validity, programme outline and the prerequisites and courses toggle stacked top right, and the active course scrolled to by default." />
+        <figcaption>Why each thing sits where it does: programme name on top, cohort under it, validity and outline top right, and the page opening on the active course rather than the first.</figcaption>
+      </figure>
+      <figure class="w-full">
+        <img src="img/pdp/pdp-course-card.webp" width="2562" height="2121" loading="lazy" alt="An annotated breakdown of the course card, marking the secondary action card on the left, the primary action card on the right, and a fourth notch top right for the skills and certificates unlocked by completing the course." />
+        <figcaption>The card itself: a secondary action, a primary action, and a notch for what completing it unlocks. Clicking the card goes to the default state, not a specific one.</figcaption>
       </figure>
     </section>
 

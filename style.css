@@ -611,3 +611,19 @@ body:has(.hud) .masthead{padding-bottom:14px}
    or the 17ch cap wraps it again and the break adds a line instead of
    shaping one. */
 .cs-head h1:has(br){max-width:none}
+
+/* Two column text. A list of five short findings, or three consecutive
+   paragraphs, reads fine side by side and halves the vertical run, which
+   buys room for the images to be large. */
+.cs section > ul.cols2,
+.cs section > .cols2{
+  max-width:var(--w-full);
+  columns:2;column-gap:clamp(28px,3.4vw,56px);
+}
+.cs section > ul.cols2 > li,
+.cs section > .cols2 > p{break-inside:avoid;-webkit-column-break-inside:avoid}
+.cs section > .cols2 > p{max-width:none;margin:0 0 1.05rem}
+.cs section > ul.cols2 > li{margin-bottom:.7rem}
+@media (max-width:860px){
+  .cs section > ul.cols2,.cs section > .cols2{columns:1}
+}
