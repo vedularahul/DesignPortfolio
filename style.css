@@ -563,8 +563,15 @@ body:has(.hud) .masthead{padding-bottom:14px}
   .shots-4 > div:nth-child(4) > img{margin-top:clamp(20px,2.4vw,36px)}
 }
 
-/* never scale a shot past its own pixels */
-.shots img{width:auto;height:auto;max-width:100%;justify-self:center;border:2px solid var(--ink)}
+/* Every shot in a group gets an identical box and sits centred inside
+   it, so a wider or shorter screen no longer renders as a smaller
+   panel than the ones beside it. contain never crops and never scales
+   a shot past its own pixels; the spare room inside the box is the
+   plate, so the panels read as one set. */
+.shots img{
+  width:100%;max-width:100%;aspect-ratio:3/2;object-fit:contain;
+  justify-self:stretch;border:2px solid var(--ink);
+}
 .shots .shot-note{margin:0;max-width:none;font-size:.88rem;line-height:1.5;color:var(--ink-faint)}
 .cs.themed section .shots img{
   border:0;background:var(--plate,var(--p-paper));
