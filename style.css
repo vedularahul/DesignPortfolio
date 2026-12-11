@@ -191,7 +191,10 @@ a{color:inherit}
   counter-increment:sec;
   display:grid;
   grid-template-columns:[rail] var(--rail) [gut] var(--gut) [col] minmax(0,1fr) [end];
-  padding-block:calc(var(--cell)*2);
+  /* 40 + 40 = the 80px gap between sections, fixed site-wide. Not
+     derived from --cell: this one is a chosen number, so changing
+     the cell size must not move it. */
+  padding-block:40px;
   border-top:1px solid var(--grid-strong);
   row-gap:0;
 }
