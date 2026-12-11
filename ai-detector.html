@@ -15,30 +15,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 <style>
-/* Page-local layout. The Figma frames were exported at their native sizes,
-   which differ a lot, so each figure is capped near its own width rather
-   than stretched to the full measure. */
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;max-width:960px;margin:2rem 0}
-.pair figure{margin:0}
-.pair figcaption{margin-top:.6rem;font-size:.86rem;line-height:1.45}
-@media (max-width:700px){.pair{grid-template-columns:none}}
-figure.cap-md img{max-width:860px}
-figure.cap-lg img{max-width:1040px}
-figure.phone{max-width:190px;margin:2rem 0}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;max-width:var(--measure);max-width:980px;margin:1.6rem 0 0}
-.tiles h4{font-family:var(--pixel);font-size:.55rem;letter-spacing:.08em;color:var(--ink-faint);margin:0 0 .45rem;font-weight:400}
-.tiles p{margin:0;font-size:.94rem;line-height:1.5}
-@media (max-width:700px){.tiles{grid-template-columns:none;gap:1rem}}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;max-width:900px;margin:1.6rem 0 0}
-.split h4{font-family:var(--pixel);font-size:.55rem;letter-spacing:.08em;color:var(--ink-faint);margin:0 0 .45rem;font-weight:400}
-.split p{margin:0}
-.split{margin-bottom:.6rem}
-@media (max-width:640px){.split{grid-template-columns:none;gap:1.2rem}}
-.mininums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin:2.2rem 0 0;max-width:720px}
-.mininums div{padding:1.1rem 1rem;border-right:1px solid var(--grid-strong)}
-.mininums div:last-child{border-right:0}
-.mininums b{display:block;font-size:1.9rem;font-weight:800;letter-spacing:-.035em;color:var(--hit);line-height:1}
-.mininums span{font-family:var(--pixel);font-size:.55rem;color:var(--ink-faint);letter-spacing:.07em;display:block;margin-top:.55rem;line-height:1.7}
 .deck__btn{font:inherit;cursor:pointer;border:2px solid var(--ink);color:var(--ink);background:var(--paper-lift);padding:.14rem .6rem}
 .deck__btn:hover{background:var(--ink);color:var(--paper-lift)}
 </style>
@@ -57,7 +33,7 @@ figure.phone{max-width:190px;margin:2rem 0}
     </nav>
   </header>
 
-  <div class="cs-head">
+  <div class="cs-head grid">
     <a class="crumb" href="index.html#work">← BACK TO WORK</a>
     <p class="kicker">CACTUS COMMUNICATIONS · PAPERPAL · 2025 TO 2026</p>
     <h1>AI detection, from zero to scale</h1>
@@ -90,7 +66,7 @@ figure.phone{max-width:190px;margin:2rem 0}
       <p>AI assisted writing became normal faster than anyone built a decent way to look at it. Researchers and students wanted to know how much of their text might read as machine generated, and the tools that answered that question were mostly hostile, opaque, or both.</p>
       <p>Paperpal shipped a deliberately narrow first product: paste a document, get a verdict, register to see the detail. It found its audience quickly. The rest of the work was learning from that audience, and the three things we changed were all about the same tension, which is that a detection score is an estimate rather than proof, and the interface has to be honest about that while still being worth using.</p>
       <p>We showed people a partial analysis instead of a locked door, we moved signup to the point where its value was visible, and eventually we moved the whole detector into the editor, next to the document someone was already working on.</p>
-      <figure class="cap-lg">
+      <figure class="w-full">
         <img src="img/ai-detector/08-editor-full.webp" width="1135" height="806" loading="lazy" alt="The Paperpal editor with the AI Detector open in the right panel, showing a 91 per cent AI writing patterns score, a writing pattern breakdown, and buttons to view the full report or run another scan." />
         <figcaption>Where it ended up: detection inside the editor, beside the document being written.</figcaption>
       </figure>
@@ -110,7 +86,7 @@ figure.phone{max-width:190px;margin:2rem 0}
     <section>
       <h2>Meet people at the moment of intent</h2>
       <p>The first product was intentionally focused. Visitors could paste or upload a document, run detection, and see a high level verdict before registering to access the full report. We removed setup steps that delayed the task they came to complete.</p>
-      <div class="pair">
+      <div class="row2">
         <figure>
           <img src="img/ai-detector/01-detector-input.webp" width="556" height="268" loading="lazy" alt="The free AI Detector landing page with an empty text box reading start typing or paste your text here, a word counter, an upload button and a check for AI button." />
           <figcaption>Start with a document. Paste, type or upload.</figcaption>
@@ -131,11 +107,11 @@ figure.phone{max-width:190px;margin:2rem 0}
       <h2>A percentage alone was not enough</h2>
       <p>Detection is probabilistic. We paired the document's overall estimate with highlighted passages and a breakdown of AI written, blended and human written patterns, giving people the context to form their own judgement.</p>
       <p>Three things do the work together: a document level likelihood, passage level highlighting you can read against your own writing, and a pattern breakdown with a clear way to run the check again.</p>
-      <figure class="cap-lg">
+      <figure class="w-full">
         <img src="img/ai-detector/03-detailed-report.webp" width="1106" height="737" loading="lazy" alt="The detailed analysis report with the document on the left, passages highlighted by classification, and a right panel showing 91 per cent AI writing patterns and a breakdown of AI written, human AI blend and human written proportions." />
         <figcaption>Document level likelihood, passage level highlighting, and a pattern breakdown in one view.</figcaption>
       </figure>
-      <figure class="phone">
+      <figure class="w-phone">
         <img src="img/ai-detector/04-mobile-result.webp" width="136" height="586" loading="lazy" alt="The mobile AI detection result, showing a 67 per cent score, a note that the text is a mix of human and AI content, and the same writing pattern breakdown stacked vertically." />
         <figcaption>The same result on mobile.</figcaption>
       </figure>
@@ -151,7 +127,7 @@ figure.phone{max-width:190px;margin:2rem 0}
     <section>
       <h2>Show meaningful value before the upgrade</h2>
       <p>Instead of blocking documents over the free word limit, we introduced a partial analysis. Readers could inspect the first 1,200 words before deciding whether to unlock the rest. The paywall now explained a missing outcome rather than presenting an arbitrary restriction.</p>
-      <figure class="cap-md">
+      <figure class="w-text">
         <img src="img/ai-detector/05-partial-upgrade.webp" width="762" height="634" loading="lazy" alt="A partial report showing 1,200 of 4,000 words scanned, with highlighted passages visible and a panel explaining that the document is larger than the free plan limit, alongside an upgrade button." />
         <figcaption>The full report clearly shows what has been analysed and makes the complete result the upgrade incentive.</figcaption>
       </figure>
@@ -164,7 +140,7 @@ figure.phone{max-width:190px;margin:2rem 0}
     <section>
       <h2>Make signup feel like the next step</h2>
       <p>We experimented with the timing of signup and what people could see before registering. An upfront Google signup option and a verdict only reveal were tested as separate interventions. Together, the changes increased registration by 6 to 7 percentage points.</p>
-      <figure class="cap-lg">
+      <figure class="w-full">
         <img src="img/ai-detector/06-signup-preview.webp" width="942" height="515" loading="lazy" alt="A preview state reading partial scan completed, sign up to continue, with the document visible on the left and the blurred writing pattern breakdown on the right behind a sign up panel." />
         <figcaption>Preview screen illustrating the value exchange. Its contribution cannot be isolated from the other signup test.</figcaption>
       </figure>
@@ -176,7 +152,7 @@ figure.phone{max-width:190px;margin:2rem 0}
     <section>
       <h2>The better place for a scan was where the writing happened</h2>
       <p>Our early cohorts suggested the detector performed better when used within a writing workflow. We moved detection into the editor's right panel, letting people review a result while keeping the document and next steps in view.</p>
-      <figure class="cap-lg">
+      <figure class="w-full">
         <img src="img/ai-detector/07-editor-partial.webp" width="1712" height="1110" loading="lazy" alt="The Paperpal editor with a document health check bar showing grammar, plagiarism and AI detection summaries, and the AI Detector panel open on the right with a partial check notice." />
         <figcaption>Full detector score and writing pattern breakdown remain beside the document, with the next action close at hand.</figcaption>
       </figure>
@@ -191,7 +167,7 @@ figure.phone{max-width:190px;margin:2rem 0}
         <div><b>~7%</b><span>INCREASE IN TOFU</span></div>
         <div><b>~1.4×</b><span>HIGHER CONVERSION, EDITOR VERSUS LANDING PAGE</span></div>
       </div>
-      <p class="quiet" style="margin-top:1.6rem;max-width:80ch">Figures are from Paperpal's own analytics over the period. The signup result combines two interventions that were run together, so neither can be credited on its own.</p>
+      <p class="quiet" style="margin-top:1.6rem">Figures are from Paperpal's own analytics over the period. The signup result combines two interventions that were run together, so neither can be credited on its own.</p>
     </section>
     <a class="next" href="paperpal.html">
       <em>NEXT</em>

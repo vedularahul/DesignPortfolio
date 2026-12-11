@@ -9,7 +9,7 @@ for (const button of stateButtons) {
     const selected = states[Number(button.dataset.state)];
     for (const other of stateButtons) other.setAttribute('aria-pressed', String(other === button));
     const image = document.getElementById('segmentImg');
-    image.src = 'assets/' + selected.file + '.webp';
+    image.src = 'img/canvas/' + selected.file + '.webp';
     image.alt = selected.label + ' in the GLP-1 workspace';
     document.getElementById('segmentZoom').dataset.view = selected.file;
     document.getElementById('stageLabel').textContent = selected.label;
@@ -27,7 +27,7 @@ for (const trigger of document.querySelectorAll('[data-view]')) {
     const file = trigger.dataset.view;
     const caption = trigger.querySelector('img')?.alt || trigger.textContent.trim();
     const image = document.getElementById('large');
-    image.src = 'assets/' + file + '.webp';
+    image.src = 'img/canvas/' + file + '.webp';
     image.alt = caption;
     document.getElementById('dialogLabel').textContent = caption;
     lightbox.showModal();

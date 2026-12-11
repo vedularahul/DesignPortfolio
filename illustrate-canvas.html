@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperpal Illustrate Canvas</title>
+<meta name="description" content="A product design case study exploring what happens after the first AI-generated scientific figure. Follow a GLP-1 poster through the Paperpal Illustrate Canvas prototype.">
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA20lEQVR42q2TMW4CQQxF3yxIlEmVaHOQVUTFjThKuEIKzkGbY1CB6GgjyL40djRE2UC0+dLI9sz32PM1BkAtBNS5+qpu1Y9Y29ibV7xy4agz9UU9OYxTcGZfueokkjdB6tVzWAf2NpEzyS5WcfDudSRnlcmd2j+0d9YrUftVnN10U2AJFIDD7pga8fh0fxH/gAIsG2DB39GEXUyBtq6auKE6QEsqm2/9/uYrZ30D7OurD7vjRScDMOwedf2L2kPxOey6qB3wBvQhTrmhenKf/+UjjfvKo4dp7Dh/ArNbQaXgBzzRAAAAAElFTkSuQmCC" />
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB+klEQVR42s2XT2oUURDGf/WmIauIBIKiZBeDjkFw6QEkIGSTO3iEnMFscgAvkaUQPIBkJUgE0WVwMhIQMaskPfO5qYLnONPdDpnu+aDpfu9V1Vd/+v0zZkCSAT0zK719H3gFvASeAQ+BOy7+G/gOfALeA+/MbOh6BTAyM9EUklL23Zf0VtJQzTF0nf40m3XkPX+vSHoj6SozPJJUShr7E4h26TKBK7exkttuQr4l6SQzdDNBWIex6wROJG1VOpGR9yWdu+L1fxJPc+Tav8+jJP84EfWRtClpkEV9WwhbA0mbOaf5356AAvgAPAdKb98mwuZH4IW3x3nqD7K0Lwph+yBKERl4BHwGIhvGYiBg7O+nwLfCzCRp39NTAnbvwd1KKz8Gv/5qh/xk/5Rxc/IC2Dez10nSOrDnsj0Wj+DYk7ReALvAmqcmVUXaNOIamHOtAbsJ2PG0iPYQfDsJ2HavrEUHgm87ARtZZ5sOAGwUwOosB2bNhjlrP82B1UTHKIBLz4ImsxCR1v31s+Qq9ILrMgFnWWebswDgrABOgSdVDjTNxBzT8DQBxx1Ow2PzpfiLr0zK94J5V8Ka8aj/T+BxMrML4MgHRy1EHxxHZnbR+XacgGRmX4FD36nKBUZfOsehc6buj2RdH0qX41i+FBeTpbiadXE5ta6v538Abtqgiu1T+IQAAAAASUVORK5CYII=" />
+<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADFUlEQVR42t2aPWtUQRSGnzP3JuBHYREiMQghoIhNwKBoI+QvhBSpLOyzNiGNfVrRHyH+C0GLBEEhnSikkQQE0UAkgu7e1+aMDMtms3ezm9zxwHK/Z55358yZO2euUdMkBSCYWTs5dwN4CNwDFoDrwBQw6bf8Br4BX4Ad4B3wxsw+J2WUQGVmFeMwSSapSI5nJLUkvZV0qPp26M+2JM0k5RaSbNTwIdmfk/RM0vcuoI6ktm+rHsBV1z2pffcy53rVeVr4wrcTkp5K+pFU/KcP8EkWBf1Jzv3wOibSuk8DX/r2tqStLvBhoPuJSYVsSbqdMpwGfkXSwZjA+wk5kLQylIgEvpUU3tbZWVpXq5aIBH4t6Zwdnb2l9a4NJCLpsMtn5DJ1XGq5V8e2NGyZWSXpJvABuOCXAudrcWD7Bdwxs0+R9R+cDxzm4eslcAlQA+Ajo5zppTNaHOwiYDCzDrAOLAJtoKA5VjjTIrDurAFXEhVeAz4CF921jGaZ/HcE3AL2ASvji5mkDeCyKy0Brl67UquGr/sHPc+n5Rx3zwD3G9Bxxg0zeyKpiPDTwGNXWNBcK5zxsaRpM2vHPrDqyjoNdJ3uqBlbYZXoKn6gfvCnaPpxiJAzvwiS5n0SYg0Jm4OEVQMWJM0HYMkjT9Vw90lboHLmpQDcT8JULhZZ7wd3HzL597tfgRYCMJuxgNnSswcnChhkUBtj5DlOwFRIUh852mQgcys96TRZxz3qDliDPDvkIPg7eMYs1zD6LQB7GQvYKz1XebeOgBE0/agE7ARgO+NxYDsAr32WEzJxozhXPwJel2a2K2nH34mquhOauu40AverXMCOme3GceBV8p6dQwuYM5MK+JlM2ZoMXzjrKzwnFFOJz5NsXFMtsj2P7NmnVWKKLpjZHrDpbtVpoPvEZNamswYzq8ybIs6HA7DlGbBOg1IskeU98MAjUWVm+j+SuwAOX5jZJ+CRX6vOOSopifuPHL7ouxSb9QJHDxH5LTH1EJHfIl8PEfktsyYi8l3oTkNssp/XpwZJgY382MOGbI3GfG7zF3KH9OMC2ykLAAAAAElFTkSuQmCC" />
+<link rel="preload" as="image" href="img/canvas/hero-poster.webp">
+<link rel="stylesheet" href="canvas.css"><script defer src="canvas.js"></script>
+</head><body>
+<a href="#main" class="skip">Skip to case study</a>
+
+<header class="site-header">
+<div class="frame mast"><a href="index.html" class="byline" aria-label="Rahul Vedula and Sushrut Baporikar, back to the portfolio"><span>Rahul Vedula &amp; Sushrut Baporikar</span></a><span class="mast-divider"></span><span class="mast-note">Product design</span>
+<nav aria-label="Case study"><a href="#workspace">Workspace</a><a href="#segments">Segments</a><a href="#reflection">Reflection</a></nav><a class="prototype-link" href="https://bapojr.github.io/AI-Visualize/" target="_blank" rel="noopener">Open prototype<span class="external" aria-hidden="true">↗</span></a></div>
+<div class="progress" aria-hidden="true"></div></header>
+<main id="main">
+<section class="hero" id="top">
+<div class="frame hero-inner">
+<div class="hero-copy">
+<p class="kicker"><span class="line"></span>Paperpal Illustrate</p>
+<h1>After the <br><em>first figure.</em></h1>
+<p class="deck">Designing Canvas, a workspace where researchers can select part of a scientific visual, mark a correction and draw directly on the figure.</p><a class="hero-jump" href="#generation"><span aria-hidden="true">↓</span> Explore the case study</a></div>
+<figure class="hero-visual">
+<div class="orbit" aria-hidden="true"></div>
+<div class="poster-paper"><img src="img/canvas/hero-poster.webp" alt="Understanding GLP-1 poster with the digestive-system segment selected" fetchpriority="high"></div>
+<div class="hero-inspector"><img src="img/canvas/hero-controls.webp" alt="Appearance controls for the selected pathway illustration"></div><figcaption>Selected pathway and inspector · crops from the live prototype</figcaption></figure></div>
+<div class="frame hero-meta">
+<div><small>Project</small><strong>Illustrate Canvas</strong></div>
+<div><small>Practice</small><strong>Product &amp; interaction design</strong></div>
+<div><small>Stage</small><strong>Future-scope prototype</strong></div></div></section>
+<section class="frame opener">
+<div class="side-title">The design question</div>
+<div>
+<h2>The figure is almost right.<br>What happens <em>next?</em></h2>
+<p>Consider a researcher preparing a poster on GLP-1. The composition works. One anatomical detail needs attention, and an annotation would make it easier to discuss. Starting over would reopen decisions the researcher has already made.</p>
+<p>Canvas explores a smaller unit of work. Choose an existing part, draw an exact mark, or describe a change inside a boundary. The editing method follows what the researcher knows about the correction.</p></div></section>
+<section class="briefing" id="generation">
+<div class="frame chapter">
+<div class="section-head">
+<div>
+<p class="eyebrow">The first draft</p>
+<h2>Turn an idea into <br>a <em>visual brief.</em></h2></div>
+<p>The starting prompt asks for a scientific poster about GLP-1 biology and therapeutic pathways. That names the subject. It leaves the audience, emphasis and visual language open.</p></div>
+<div class="brief-grid">
+<figure>
+<div class="brief-image"><button class="zoom" data-view="generation-prompt" aria-label="Enlarge scientific figure prompt"><img loading="lazy" src="img/canvas/generation-prompt.webp" alt="A GLP-1 scientific poster request entered in Paperpal Illustrate"></button></div><figcaption><strong>Describe the figure.</strong> The composer puts the research question before the drawing tools. Style, aspect ratio and model can be set here.</figcaption></figure>
+<figure>
+<div class="brief-image"><button class="zoom" data-view="refine-details" aria-label="Enlarge the Refine Details form"><img loading="lazy" src="img/canvas/refine-details.webp" alt="Refine Details form for target audience, key information, visual style and title"></button></div><figcaption><strong>Resolve the brief.</strong> Refine Details asks about the audience, key information, style, title, palette and specific elements. Researchers can specify what the first draft should emphasise.</figcaption></figure></div>
+<div class="demo-note">
+<div>
+<h3>What happened on Submit</h3>
+<p>The editor opened and identified <em>Nutrient Transport in Plants</em> as a demo fallback. Its message explicitly said live image generation was not configured. To explore a relevant, repeatable scientific figure, the rest of this case follows the GLP-1 gallery sample.</p></div><button class="plain-link" data-view="demo-fallback">Inspect the fallback</button></div></div></section>
+<section class="wash" id="workspace">
+<div class="frame chapter">
+<div class="section-head">
+<div>
+<p class="eyebrow">The workspace</p>
+<h2>One figure.<br>Two ways <em>in.</em></h2></div>
+<p>Both paths lead to the same GLP-1 artwork. How it enters the workspace determines what the researcher can select.</p></div>
+<div class="workspace-grid">
+<article>
+<div class="framed compact"><button class="zoom" data-view="02-template-selected" aria-label="Enlarge the template placement screenshot"><img loading="lazy" src="img/canvas/02-template-selected.webp" alt="GLP-1 template placed as one selected image on the blank canvas"></button></div>
+<h3>Compose with a template</h3>
+<p>From a blank sheet, Gallery offers a GLP-1 template. Adding it places one selected image on the canvas. This is useful when the whole poster is the unit to place.</p></article>
+<article>
+<div class="framed compact lavender"><button class="zoom" data-view="10-portrait-object-map" aria-label="Enlarge the segment map screenshot"><img loading="lazy" src="img/canvas/10-portrait-object-map.webp" alt="Portrait GLP-1 figure alongside the Segment panel listing its objects"></button></div>
+<h3>Open the editable example</h3>
+<p>Opening the sample from the landing gallery exposes its object list. Unlocking the aspect ratio and applying a 12 × 18 inch sheet brings the full portrait composition into view.</p></article></div>
+<aside class="margin-note"><strong>The workspace in one glance</strong>
+<p>The left panel changes between canvas settings, Gallery and uploads. The central stage keeps the figure visible beneath the drawing toolbar. On the right, Chat records requests, Segment identifies parts and Slides switches between figure views. Collapsing the left panel makes room for the portrait sheet.</p></aside></div></section>
+<section class="segments" id="segments">
+<div class="frame chapter">
+<div class="section-head">
+<div>
+<p class="eyebrow">Segment-level editing</p>
+<h2>Give a part <em>a name.</em></h2></div>
+<p>“Pathway panel 1” is a much better starting point than “the small pink thing on the left.” Selection connects a name in a list to a place in the figure.</p></div>
+<div class="segment-interactive">
+<div class="segment-controls" role="group" aria-label="Explore segment states"><button data-state="0" aria-pressed="true">Map the figure</button><button data-state="1" aria-pressed="false">Select anatomy</button><button data-state="2" aria-pressed="false">Inspect the boundary</button></div>
+<div class="stage"><button class="zoom" id="segmentZoom" data-view="10-portrait-object-map" aria-label="Enlarge current segment screenshot"><img id="segmentImg" loading="lazy" alt="GLP-1 poster with the list of named segments" src="img/canvas/10-portrait-object-map.webp"></button></div>
+<div class="stage-caption" aria-live="polite"><span class="index-label" id="stageLabel">Object map</span>
+<p id="stageText">The figure stays on screen while a list identifies the title, overview, pathway illustrations, callout and footer. The list gives visually similar parts distinct names.</p></div></div>
+<div class="pair-notes">
+<figure><button class="zoom" data-view="object-list-detail" aria-label="Expand object list detail"><img loading="lazy" src="img/canvas/object-list-detail.webp" alt="Close-up of named objects in the Segment panel"></button><figcaption><strong>Identify the object.</strong> The list makes individual parts discoverable even in a dense composition.</figcaption></figure>
+<figure><button class="zoom" data-view="selection-detail" aria-label="Expand selected anatomy detail"><img loading="lazy" src="img/canvas/selection-detail.webp" alt="Close-up of the selection boundary around the anatomy"></button><figcaption><strong>Confirm the scope.</strong> A blue outline connects the selected name to the anatomy it refers to.</figcaption></figure></div>
+<p class="boundary"><strong>What the test establishes.</strong> The inspector exposes fill, stroke and opacity. Reducing opacity to zero changed the readout while the underlying printed anatomy stayed visible. The prototype demonstrates an addressable region; independent vector reconstruction remains an open problem.</p></div></section>
+<section class="frame chapter region" id="region">
+<div class="section-head">
+<div>
+<p class="eyebrow">Edit Region</p>
+<h2>When the change is easier <br>to <em>describe.</em></h2></div>
+<p>A segment name locates an existing object. A drawn region can specify a smaller area, even when the thing that needs changing has no name in the list.</p></div>
+<div class="region-flow">
+<figure>
+<div class="region-surface"><button class="zoom" data-view="07-region-instruction-field" aria-label="Expand region instruction"><img loading="lazy" src="img/canvas/07-region-instruction-field.webp" alt="A dashed rectangle anchors a local instruction field beside the anatomical inset"></button></div><figcaption><strong>Mark the inset.</strong> Choose Rectangle in Edit Region, then drag over the circular detail. Its boundary stays visible while writing.</figcaption></figure>
+<figure>
+<div class="region-surface"><button class="zoom" data-view="08-region-request-in-chat" aria-label="Expand submitted request in chat"><img loading="lazy" src="img/canvas/chat-detail.webp" alt="Close-up of the submitted local edit request in Chat"></button></div><figcaption><strong>Hand the change to AI.</strong> Apply changes sends “Increase the contrast of the inset border” to Chat. The request appeared there. A corrected image was not returned in the observed flow.</figcaption></figure></div><button class="plain-link replay" data-view="segment-region-sequence">Replay the captured selection and region states</button>
+</section>
+<section class="annotation" id="annotate">
+<div class="frame chapter">
+<div class="section-head">
+<div>
+<p class="eyebrow">Direct manipulation</p>
+<h2>When the change is easier <br>to <em>draw.</em></h2></div>
+<p>To point out an organ, the researcher already knows the desired shape and position. Drawing an ellipse gives immediate, visible feedback without a prompt.</p></div>
+<div class="comparison">
+<div class="compare-window" style="--split:50%"><img src="img/canvas/annotation-after.webp" loading="lazy" alt="After styling, the ellipse annotation is blue">
+<div class="before-layer"><img src="img/canvas/annotation-before.webp" loading="lazy" alt="Before styling, the ellipse annotation is black"></div>
+<div class="divider" aria-hidden="true"><span>‹ ›</span></div><span class="compare-label left">Black stroke</span><span class="compare-label right">Blue stroke</span><input id="comparison" type="range" min="0" max="100" value="50" aria-label="Reveal the original black stroke or updated blue stroke" aria-valuetext="50 percent original"></div>
+<p>Drag the divider or use the arrow keys to compare the original and restyled ellipse. Both crops show the same figure at the same framing.</p></div>
+<div class="type-row">
+<div>
+<h3>Text reveals a harder edge.</h3>
+<p>Editing the callout retained the new text, weight and size in its inspector. The original lettering remained underneath. A credible finishing tool needs a clear distinction between editable type and words baked into an image.</p></div><button class="plain-link" data-view="16-edited-callout">Inspect the callout</button></div></div></section>
+<section class="frame chapter asset-section" id="assets">
+<div class="asset-copy">
+<p class="eyebrow">Scientific assets</p>
+<h2>Bring the library <br>to <em>the figure.</em></h2>
+<p>Anatomy is also a choice of representation. With Gallery open alongside the poster, a researcher can look for a relevant scientific illustration while keeping the composition in view.</p>
+<p>Medical Science includes human heart anatomy, brain pathways and organ systems. Asset cards offer placement and reference actions. Choosing Organ systems as a reference activated the control and showed confirmation. Add to canvas placed an independent Organ systems image in the canvas objects. These are different commitments: a reference can guide a request, while a placed asset belongs to the composition.</p><button class="plain-link" data-view="15-medical-gallery">See the full workspace</button></div>
+<figure>
+<div class="gallery-surface"><button class="zoom" data-view="gallery-detail" aria-label="Expand scientific gallery close-up"><img src="img/canvas/gallery-detail.webp" loading="lazy" alt="Medical Science category, with labelled scientific illustrations in Gallery"></button></div><figcaption>Scientific Gallery · Medical Science</figcaption></figure>
+<div class="placed">
+<figure><button data-view="organ-placed" class="zoom" aria-label="Enlarge the canvas after placing Organ systems"><img loading="lazy" alt="The editor after adding Organ systems from the scientific Gallery" src="img/canvas/organ-placed.webp"></button></figure>
+<div>
+<p class="eyebrow">From discovery to placement</p>
+<h3>An added asset has its own scope.</h3>
+<p>The original figure stays in the workspace. Organ systems is added as a separate object. Replacing a specific generated region with that asset would be a different operation and remains unverified.</p></div></div></section>
+<section class="wash" id="handoff">
+<div class="frame chapter">
+<div class="section-head">
+<div>
+<p class="eyebrow">Output and handoff</p>
+<h2>A figure still needs <br>a <em>destination.</em></h2></div>
+<p>Sheet size changes the composition before export. In the GLP-1 example, fitting a portrait poster onto a landscape sheet clipped it. The format decision belongs inside the editing flow.</p></div>
+<figure class="export-figure">
+<div><button class="zoom" data-view="export-options" aria-label="Enlarge the export menu"><img loading="lazy" src="img/canvas/export-options.webp" alt="Export menu open over the plant fallback example, showing formats, DPI and Download"></button></div><figcaption><strong>Prepare the output.</strong> The menu exposes format and resolution before Download. This capture uses the plant fallback to document the menu independently of the GLP-1 editing sequence.</figcaption></figure>
+<div class="feature-ledger">
+<details open><summary>Sheet, framing and slides</summary>
+<p>Unlock the ratio, apply dimensions and use zoom or fit to inspect the sheet. Collapsing the sidebar creates more working area. Slides offers flat-image and editable-figure thumbnails plus rename, duplicate and delete actions. A blank-start slide displayed an empty stage, so its thumbnail alone cannot verify its contents.</p></details>
+<details><summary>Build a chart from data</summary>
+<p>Choosing Bar opens a data and styling dialog with a live preview. Changing the title to “Illustrative comparison” and choosing Insert chart added a named chart object alongside the poster. The example data is for demonstration. This gives a researcher a way to compose a chart with their illustration without burning its labels into the underlying artwork.</p><button class="plain-link" data-view="chart-preview">Inspect the chart editor</button></details>
+<details><summary>Drawing, crop and image controls</summary>
+<p>The shape menu includes rectangle, ellipse, diamond and star. Line offers an arrow; Table opens a size grid and Charts opens a type chooser. The ellipse was drawn and restyled. Crop shows eight handles and Cancel exits. An applied crop, object resizing, background removal and extracted text remain unverified.</p><button data-view="17-crop-handles" class="plain-link">Inspect crop mode</button></details>
+<details><summary>Export and sharing</summary>
+<p>The export menu offers PNG, editable SVG and SVG in PPTX, DPI choices and a certificate option. Selecting PNG at 96 DPI and Download produced no confirmed file in two walkthroughs. Export fidelity, paid formats, sharing and presentation playback remain unconfirmed.</p></details></div></div></section>
+<section class="frame chapter research" id="references">
+<div class="section-head">
+<div>
+<p class="eyebrow">Design context</p>
+<h2>What the tools <br><em>teach us.</em></h2></div>
+<p>Generative tools, illustration libraries and vector editors each ask a different question of the user. Canvas explores how to move between those questions while working on the same figure.</p></div>
+<div id="patterns">
+<details><summary><small>GPAI Figure Generator</small>Describe a change</summary>
+<p>GPAI documents starting with a description or reference image, requesting revisions in chat and comparing versions. A request is a useful record of intent. To judge the correction, a researcher also needs to see the resulting figure. <a href="https://gpai.app/product">Source</a></p></details>
+<details><summary><small>Canva</small>Identify what will change</summary>
+<p>Selecting an entry in the Layers panel highlights its corresponding object on the design. Dragging the entry changes stacking order. A segment name and a visible selection boundary answer two different questions: what am I editing, and where is it? <a href="https://www.canva.com/help/finding-and-arranging-layers/">Source</a></p></details>
+<details><summary><small>BioRender</small>Choose a scientific representation</summary>
+<p>BioRender places scientific icon discovery inside its workspace. Quick Edit exposes actions for the selected artwork, including colour, layer order and cropping. A researcher can judge a candidate illustration in the context of the figure. Scientific suitability still needs their review. <a href="https://help.biorender.com/hc/en-gb/articles/26447997366173-How-to-use-the-BioRender-canvas">Source</a></p></details>
+<details><summary><small>Adobe Illustrator</small>Choose the editing boundary</summary>
+<p>Illustrator’s Direct Selection tool exposes anchor points and path segments for reshaping individual parts of a vector object. Canvas’s named segments suggest a different unit of work: a researcher can identify a pathway or label without needing to understand its drawing geometry. <a href="https://helpx.adobe.com/illustrator/using/tool-techniques/direct-selection-tool.html">Source</a></p></details>
+<details><summary><small>Mind the Graph</small>Bring your own evidence</summary>
+<p>The Library keeps uploaded images available in its Uploads area so researchers can return to their own assets while building a figure. An asset’s origin matters. Distinguishing uploaded, library and generated material would support review before export. <a href="https://mindthegraph.com/blog/faq/image-upload/">Source</a></p></details>
+<details><summary><small>BioRender export</small>Choose the destination</summary>
+<p>BioRender documents size, resolution and format choices when exporting an illustration. A final handoff should let a researcher verify the downloaded figure against the canvas. A visible Download control alone cannot establish output quality. <a href="https://help.biorender.com/hc/en-gb/articles/17605479621405-Exporting-illustrations">Source</a></p></details></div></section>
+<section class="closing" id="reflection">
+<div class="frame chapter">
+<p class="eyebrow">Reflection and next steps</p>
+<h2>Precision begins with knowing <br><em>what will change.</em></h2>
+<div class="closing-grid">
+<p>The strongest interaction in this prototype is also the simplest. Choose a pathway, see its boundary and inspect it with the rest of the figure still visible. That is a concrete step beyond receiving a single image.</p>
+<div>
+<h3>What I would validate next</h3>
+<p>Can a researcher predict whether an action changes an overlay or the underlying artwork? Can they review a regional redraw against the original? Does the exported file preserve the elements they expect to edit? Those tests would establish whether the workspace can support a finished research figure.</p></div></div><a class="closing-link" href="https://bapojr.github.io/AI-Visualize/">Explore the Canvas prototype <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="frame"><strong>Paperpal Illustrate Canvas</strong><span>Product design case study</span><a href="#top">Back to top</a></footer>
+<dialog id="lightbox" aria-labelledby="dialogLabel">
+<div class="dialog-head"><span id="dialogLabel">Product screenshot</span><button id="dismiss" autofocus>Close</button></div><img id="large" alt="Enlarged product screenshot"></dialog>
+</body></html>
