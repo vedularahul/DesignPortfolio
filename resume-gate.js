@@ -218,30 +218,41 @@
   });
 })();
 
-/* ── Sticky header state ────────────────────────────────────────────────
+/* ── Sticky header ──────────────────────────────────────────────────────
    Lives here because every page on the site already loads this file, so
-   the header needs no extra request and no markup change. It only adds a
-   class; the look is in style.css (and index.html's own copy).
+   the header needs no extra request.
 
-   The header carries no background at rest, so the ruled paper runs
-   through it and it sits in the page rather than on top of it. Past a few
-   pixels of scroll there is content underneath, so it takes on the paper
-   band and a hairline. Reads are batched into a frame, and the listener
-   is passive, so this costs nothing while scrolling. */
+   Two jobs. The header carries no background at rest, so the ruled paper
+   runs through it and it sits in the page rather than on top of it; past
+   a few pixels of scroll there is content underneath, so it takes on the
+   paper band and a hairline. And the bar on its bottom edge tracks how
+   far down the page you are.
+
+   Both reads are batched into one frame and the scroll listener is
+   passive, so this costs nothing while scrolling. */
 (function () {
   var header = document.querySelector(".masthead");
   if (!header) return;
+  var bar = header.querySelector(".progress");
   var queued = false;
+
   function sync() {
     queued = false;
-    header.classList.toggle("is-stuck", window.scrollY > 4);
+    var y = window.scrollY;
+    header.classList.toggle("is-stuck", y > 4);
+    if (!bar) return;
+    var travel = document.documentElement.scrollHeight - window.innerHeight;
+    var done = travel > 0 ? Math.min(1, Math.max(0, y / travel)) : 0;
+    bar.style.transform = "scaleX(" + done + ")";
   }
   function queue() {
     if (queued) return;
     queued = true;
     requestAnimationFrame(sync);
   }
+
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
-  sync();   // a reload partway down the page starts in the right state
+  addEventListener("load", queue);   // images settling changes the page height
+  sync();                            // a reload partway down starts correct
 })();

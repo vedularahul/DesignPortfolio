@@ -89,14 +89,13 @@ a{color:inherit}
 /* The header is sticky on every page. Nothing on the site sits outside
    .wrap, so a wrap-width band is enough: content never scrolls through
    the gutters, and the ruled paper carries on either side of it. */
+/* The header spans the full viewport so that, once it is opaque, the
+   band reaches both edges of the screen rather than stopping at the
+   content column. The column lives on .masthead__in. At rest it carries
+   no background at all, so the ruled paper runs straight through it.
+   resume-gate.js adds .is-stuck past the first few pixels of scroll. */
 .masthead{
   position:sticky;top:0;z-index:50;
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:1.5rem;padding-block:1.1rem;flex-wrap:wrap;
-  /* At rest the header has no background of its own, so the ruled paper
-     runs straight through it and it reads as part of the page. It only
-     becomes a band once there is content to cover. resume-gate.js adds
-     .is-stuck past the first few pixels of scroll. */
   background:transparent;
   box-shadow:none;
   transition:background-color .18s ease, box-shadow .18s ease;
@@ -104,6 +103,16 @@ a{color:inherit}
 .masthead.is-stuck{
   background:var(--paper);
   box-shadow:0 1px 0 var(--grid-strong);
+}
+.masthead__in{
+  width:min(var(--wrap),100% - 2.5rem);margin-inline:auto;
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:1.5rem;padding-block:1.1rem;flex-wrap:wrap;
+}
+/* reading progress, on the header's bottom edge */
+.masthead .progress{
+  position:absolute;left:0;bottom:-1px;width:100%;height:2px;
+  background:var(--hit);transform:scaleX(0);transform-origin:left;
 }
 .mark{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none}
 .mark span{color:var(--ink-faint)}
