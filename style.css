@@ -580,7 +580,38 @@ body:has(.hud) .masthead{padding-bottom:14px}
 @media (max-width:720px){
   .cs section > figure > .shots{grid-template-columns:1fr}
 }
+
+/* Two phone screens side by side. A phone is tall and narrow, so it
+   cannot share the 3:2 box the landscape shots use without shrinking
+   to nothing. Each screen keeps its own height, capped so the pair
+   never grows past a comfortable reading size, and the notes share a
+   row the same way they do in .shots. */
+.cs section > figure > .phones{
+  grid-column:col;display:grid;
+  grid-template-columns:1fr 1fr;grid-template-rows:auto auto;
+  column-gap:clamp(24px,3.2vw,56px);row-gap:.8rem;align-items:start;
 }
+.cs section > figure > .phones > div{display:contents}
+@media (min-width:721px){
+  .phones > div:nth-child(1) > img{grid-area:1/1}
+  .phones > div:nth-child(1) > .shot-note{grid-area:2/1}
+  .phones > div:nth-child(2) > img{grid-area:1/2}
+  .phones > div:nth-child(2) > .shot-note{grid-area:2/2}
+}
+.phones img{
+  width:100%;max-width:312px;height:auto;
+  justify-self:center;border:2px solid var(--ink);
+}
+.phones .shot-note{
+  margin:0;max-width:312px;justify-self:center;
+  font-size:.88rem;line-height:1.5;color:var(--ink-faint);
+}
+.cs.themed section .phones img{
+  border:0;background:var(--plate,var(--p-paper));
+  padding:clamp(10px,1.3vw,18px);border-radius:14px;box-shadow:var(--plate-shadow);
+}
+@media (max-width:720px){
+  .cs section > figure > .phones{grid-template-columns:1fr}
 }
 
 /* Deck bar affordances.
