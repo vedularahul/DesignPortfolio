@@ -1,0 +1,77 @@
+/* Paperpal Illustrate: the two phases before Canvas.
+
+   The page runs on canvas.css, the same stylesheet the Canvas case study
+   uses, so the pair reads as one project. Everything here is what that
+   page had no need for: a row of large figures, and a rule that marks
+   where one phase ends and the next begins. */
+
+.figures{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:var(--cell);margin-top:var(--cell);padding-top:var(--cell);
+  border-top:1px solid var(--grid-strong);
+}
+.figures b{
+  display:block;font-weight:800;letter-spacing:-.04em;line-height:1;
+  font-size:clamp(2rem,4.2vw,3rem);font-variant-numeric:tabular-nums;
+}
+.figures span{display:block;margin-top:.55rem;font-size:.92rem;color:var(--ink-soft)}
+
+/* the closing fold is dark, so the rule and the labels lift */
+.closing .figures{border-top-color:rgba(241,242,236,.22)}
+.closing .figures span{color:rgba(241,242,236,.66)}
+
+/* a phase marker: heavier than a section, lighter than a new page */
+.phase{
+  border-top:2px solid var(--ink);padding-top:1rem;margin-bottom:calc(var(--cell)*1.5);
+  display:grid;grid-template-columns:.55fr 1.45fr;gap:6%;align-items:baseline;
+}
+.phase p{font-size:.96rem;color:var(--ink-soft);max-width:52ch;margin:0}
+@media (max-width:720px){ .phase{grid-template-columns:1fr;gap:.5rem} }
+
+/* A pair of screens, side by side.
+
+   canvas.css has .pair-notes, but it is fitted to that page's crops: a
+   fixed 250px box and a literal 235px width on the first image. These
+   screens are full product views, so they need a grid that gives each
+   one the whole column and keeps the two captions on a shared row. */
+.duo{
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;
+  column-gap:clamp(20px,2.6vw,36px);row-gap:.9rem;
+  margin-top:var(--cell);align-items:start;
+}
+.duo > figure{display:contents}
+@media (min-width:861px){
+  .duo > figure:nth-child(1) > .zoom{grid-area:1/1}
+  .duo > figure:nth-child(1) > figcaption{grid-area:2/1}
+  .duo > figure:nth-child(2) > .zoom{grid-area:1/2}
+  .duo > figure:nth-child(2) > figcaption{grid-area:2/2}
+}
+.duo .zoom{
+  background:var(--plate,var(--p-paper));border:0;border-radius:14px;
+  padding:clamp(12px,1.8vw,26px);width:100%;display:block;cursor:zoom-in;
+}
+.duo .zoom img{width:100%;height:auto;border-radius:5px;box-shadow:var(--shadow)}
+.duo figcaption{margin:0;font-size:.9rem;line-height:1.55;color:var(--ink-soft)}
+.duo figcaption strong{color:var(--ink)}
+@media (max-width:860px){
+  .duo{grid-template-columns:1fr;grid-template-rows:auto}
+  .duo > figure{display:block;margin-bottom:var(--cell)}
+  .duo > figure figcaption{margin-top:.8rem}
+}
+
+/* the phase marker carries its own label, not a section number */
+.phase .eyebrow::before{content:none}
+.phase .eyebrow{color:var(--hit)}
+
+/* The closing fold is dark. canvas.css gives .margin-note and .placed
+   their ink colours for light grounds, and those win here, so body copy
+   lands ink-on-ink. Declared last so the dark fold keeps its own. */
+.closing p,
+.closing .margin-note p,
+.closing .placed p:not(.eyebrow){color:rgba(241,242,236,.78)}
+.closing h3{color:var(--paper-lift)}
+.closing .margin-note strong,
+.closing .boundary strong{color:#E8A49F}
+.closing .margin-note,
+.closing .boundary,
+.closing .placed{border-color:rgba(241,242,236,.22)}

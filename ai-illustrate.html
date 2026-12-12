@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperpal Illustrate</title>
+<meta name="description" content="A product design case study on Paperpal Illustrate in two phases: getting researchers to a first useful scientific figure, then making the upgrade worth wanting.">
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA20lEQVR42q2TMW4CQQxF3yxIlEmVaHOQVUTFjThKuEIKzkGbY1CB6GgjyL40djRE2UC0+dLI9sz32PM1BkAtBNS5+qpu1Y9Y29ibV7xy4agz9UU9OYxTcGZfueokkjdB6tVzWAf2NpEzyS5WcfDudSRnlcmd2j+0d9YrUftVnN10U2AJFIDD7pga8fh0fxH/gAIsG2DB39GEXUyBtq6auKE6QEsqm2/9/uYrZ30D7OurD7vjRScDMOwedf2L2kPxOey6qB3wBvQhTrmhenKf/+UjjfvKo4dp7Dh/ArNbQaXgBzzRAAAAAElFTkSuQmCC" />
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB+klEQVR42s2XT2oUURDGf/WmIauIBIKiZBeDjkFw6QEkIGSTO3iEnMFscgAvkaUQPIBkJUgE0WVwMhIQMaskPfO5qYLnONPdDpnu+aDpfu9V1Vd/+v0zZkCSAT0zK719H3gFvASeAQ+BOy7+G/gOfALeA+/MbOh6BTAyM9EUklL23Zf0VtJQzTF0nf40m3XkPX+vSHoj6SozPJJUShr7E4h26TKBK7exkttuQr4l6SQzdDNBWIex6wROJG1VOpGR9yWdu+L1fxJPc+Tav8+jJP84EfWRtClpkEV9WwhbA0mbOaf5356AAvgAPAdKb98mwuZH4IW3x3nqD7K0Lwph+yBKERl4BHwGIhvGYiBg7O+nwLfCzCRp39NTAnbvwd1KKz8Gv/5qh/xk/5Rxc/IC2Dez10nSOrDnsj0Wj+DYk7ReALvAmqcmVUXaNOIamHOtAbsJ2PG0iPYQfDsJ2HavrEUHgm87ARtZZ5sOAGwUwOosB2bNhjlrP82B1UTHKIBLz4ImsxCR1v31s+Qq9ILrMgFnWWebswDgrABOgSdVDjTNxBzT8DQBxx1Ow2PzpfiLr0zK94J5V8Ka8aj/T+BxMrML4MgHRy1EHxxHZnbR+XacgGRmX4FD36nKBUZfOsehc6buj2RdH0qX41i+FBeTpbiadXE5ta6v538Abtqgiu1T+IQAAAAASUVORK5CYII=" />
+<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADFUlEQVR42t2aPWtUQRSGnzP3JuBHYREiMQghoIhNwKBoI+QvhBSpLOyzNiGNfVrRHyH+C0GLBEEhnSikkQQE0UAkgu7e1+aMDMtms3ezm9zxwHK/Z55358yZO2euUdMkBSCYWTs5dwN4CNwDFoDrwBQw6bf8Br4BX4Ad4B3wxsw+J2WUQGVmFeMwSSapSI5nJLUkvZV0qPp26M+2JM0k5RaSbNTwIdmfk/RM0vcuoI6ktm+rHsBV1z2pffcy53rVeVr4wrcTkp5K+pFU/KcP8EkWBf1Jzv3wOibSuk8DX/r2tqStLvBhoPuJSYVsSbqdMpwGfkXSwZjA+wk5kLQylIgEvpUU3tbZWVpXq5aIBH4t6Zwdnb2l9a4NJCLpsMtn5DJ1XGq5V8e2NGyZWSXpJvABuOCXAudrcWD7Bdwxs0+R9R+cDxzm4eslcAlQA+Ajo5zppTNaHOwiYDCzDrAOLAJtoKA5VjjTIrDurAFXEhVeAz4CF921jGaZ/HcE3AL2ASvji5mkDeCyKy0Brl67UquGr/sHPc+n5Rx3zwD3G9Bxxg0zeyKpiPDTwGNXWNBcK5zxsaRpM2vHPrDqyjoNdJ3uqBlbYZXoKn6gfvCnaPpxiJAzvwiS5n0SYg0Jm4OEVQMWJM0HYMkjT9Vw90lboHLmpQDcT8JULhZZ7wd3HzL597tfgRYCMJuxgNnSswcnChhkUBtj5DlOwFRIUh852mQgcys96TRZxz3qDliDPDvkIPg7eMYs1zD6LQB7GQvYKz1XebeOgBE0/agE7ARgO+NxYDsAr32WEzJxozhXPwJel2a2K2nH34mquhOauu40AverXMCOme3GceBV8p6dQwuYM5MK+JlM2ZoMXzjrKzwnFFOJz5NsXFMtsj2P7NmnVWKKLpjZHrDpbtVpoPvEZNamswYzq8ybIs6HA7DlGbBOg1IskeU98MAjUWVm+j+SuwAOX5jZJ+CRX6vOOSopifuPHL7ouxSb9QJHDxH5LTH1EJHfIl8PEfktsyYi8l3oTkNssp/XpwZJgY382MOGbI3GfG7zF3KH9OMC2ykLAAAAAElFTkSuQmCC" />
+<link rel="preload" as="image" href="img/ai/ai-free-result.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="canvas.css"><link rel="stylesheet" href="ai-illustrate.css"><script defer src="ai-illustrate.js"></script>
+<script src="arcade.js" defer></script>
+</head><body>
+<a href="#main" class="skip">Skip to case study</a>
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="mark" href="index.html">Rahul Vedula<span>, principal product designer</span></a>
+    <nav>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#passion">Passion Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#about">About</a>
+      <a href="#resume">R&eacute;sum&eacute;</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+<div class="frame hero-inner">
+<div class="hero-copy">
+<p class="kicker"><span class="line"></span>Paperpal Illustrate</p>
+<h1>From an idea <br>to <em>a usable figure.</em></h1>
+<p class="deck">Two phases of Paperpal Illustrate: getting researchers to a first useful scientific figure without making them designers, then making the upgrade worth wanting.</p>
+<a class="hero-jump" href="#friction"><span aria-hidden="true">&#8595;</span> Explore the case study</a></div>
+<figure class="hero-visual">
+<div class="orbit" aria-hidden="true"></div>
+<div class="poster-paper"><img src="img/ai/ai-free-result.webp" width="1224" height="1606" alt="A generated GLP-1 poster in the Paperpal Illustrate workspace, carrying a small Created with Paperpal mark in the corner" fetchpriority="high"></div>
+<div class="hero-inspector"><img src="img/ai/ai-refine-panel.webp" width="1592" height="2240" alt="The Refine Details panel, asking for target audience, key information, visual style, poster title and colour palette"></div><figcaption>The first figure, and the panel that refines it</figcaption></figure></div>
+<div class="frame hero-meta">
+<div><small>Project</small><strong>Paperpal Illustrate</strong></div>
+<div><small>Practice</small><strong>Product design &amp; growth</strong></div>
+<div><small>Phases here</small><strong>Fast to value, then the growth layer</strong></div>
+<div><small>Phase three</small><strong>Canvas, in its own case study</strong></div></div></section>
+
+<section class="opener frame ground" id="friction">
+<div class="side-title">The original friction</div>
+<div>
+<h2>The science was ready. The visual <em>wasn&#8217;t.</em></h2>
+<p>In interviews, researchers described spending around five to six hours building a single scientific figure. They already knew what they wanted to explain. The hard part was translating that knowledge into a well-composed visual.</p>
+<p>So the bet was not a better drawing tool. It was to start from what researchers already have: a prompt, a paper, a rough idea. Not a blank artboard with twenty tools on it.</p></div></section>
+
+<section class="briefing frame chapter" id="first-run">
+<div class="phase">
+<p class="eyebrow">Phase one: fast to value</p>
+<p>The question was whether a researcher could get to something worth looking at before deciding the tool was not for them.</p></div>
+<div class="section-head">
+<div>
+<p class="eyebrow">The experience</p>
+<h2>A short path from <em>thought to visual.</em></h2></div>
+<p>The first-run experience deliberately asked for very little up front. Add a prompt or a document, clarify only what matters, watch the work take shape, and get a result worth inspecting.</p></div>
+
+<div class="brief-grid">
+<figure>
+<div class="brief-image"><button class="zoom" type="button" aria-label="Enlarge the Illustrate landing state"><img src="img/ai/ai-brief.webp" width="1591" height="1147" loading="lazy" alt="The Illustrate landing state, offering to create a publication-ready editable graphical abstract from a prompt or a Paperpal document, with a gallery of examples beneath"></button></div>
+<figcaption><strong>Give it a brief.</strong> A request, not a design setup. The field asks what you want to explain, not which canvas size you need.</figcaption></figure>
+<figure>
+<div class="brief-image"><button class="zoom" type="button" aria-label="Enlarge the generation progress list"><img src="img/ai/ai-progress.webp" width="1613" height="1147" loading="lazy" alt="A progress list reading understanding your prompt, planning the layout, adding scientific elements, refining the visual and preparing your visual, with each step checked off in turn"></button></div>
+<figcaption><strong>Make progress visible.</strong> No mystery about what is happening, which matters when the wait is long enough to abandon.</figcaption></figure></div>
+
+<div class="placed">
+<figure><button class="zoom" type="button" aria-label="Enlarge the first generated figure"><img src="img/ai/ai-result.webp" width="1613" height="1147" loading="lazy" alt="The first generated GLP-1 figure shown beside the chat, with follow-up actions offering more designs, more natural colours, simpler labels and turning it into a poster"></button></figure>
+<div>
+<p class="eyebrow">See the first figure</p>
+<h3>A starting point users can respond to</h3>
+<p>The result arrives with the next moves already beside it. The researcher does not have to work out what to ask for; the product proposes the kinds of change people usually want.</p></div></div>
+
+<div class="boundary"><strong>One small interaction choice with an outsized effect:</strong> the guidance was skippable. A researcher who already has a detailed brief should not be slowed down by more questions.</div></section>
+
+<section class="wash frame chapter">
+<div class="section-head">
+<div>
+<p class="eyebrow">The first output was never the finish line</p>
+<h2>Make it easy to say, <em>&#8220;almost, change this.&#8221;</em></h2></div>
+<p>Refine Details gave structure to vague requests. Chat-based edits kept the next step close to the image. Rather than ask researchers to start again, the design kept momentum.</p></div>
+<div class="placed">
+<figure><button class="zoom" type="button" aria-label="Enlarge the Refine Details dialog"><img src="img/ai/ai-refine.webp" width="2268" height="1613" loading="lazy" alt="The Refine Details dialog open over the Illustrate workspace, asking for target audience, key information to include and visual style before submitting"></button></figure>
+<div>
+<p class="eyebrow">Refine the request</p>
+<h3>Structure for a vague ask</h3>
+<p>The questions are the ones a designer would ask, in the order a researcher can answer them. Audience first, because it changes everything below it.</p></div></div>
+<div class="placed">
+<figure><button class="zoom" type="button" aria-label="Enlarge the full Refine Details panel"><img src="img/ai/ai-refine-panel.webp" width="1592" height="2240" loading="lazy" alt="The full Refine Details panel showing target audience, key information, visual style, poster title, colour palette and specific elements to illustrate, with a note that answering reduces credit usage"></button></figure>
+<div>
+<p class="eyebrow">Stay in the workflow</p>
+<h3>Every answer optional, and priced</h3>
+<p>Nothing here is required. The panel says plainly that answering these questions costs fewer credits than regenerating, which turns a form into a choice rather than a toll.</p></div></div></section>
+
+<section class="research frame chapter ground">
+<div class="section-head">
+<div>
+<p class="eyebrow">What the early signal told us</p>
+<h2>People weren&#8217;t just trying it. They were <em>taking a result with them.</em></h2></div>
+<p>Across the first three measured months, most users left with a file rather than a demo. That is the signal that the effort of reaching a first useful result had come down.</p></div>
+<div class="figures">
+<div><b>65%</b><span>downloaded at least one image</span></div>
+<div><b>72%</b><span>of those did so within 15 minutes</span></div></div>
+<div class="margin-note">
+<p><strong>Read it honestly</strong></p>
+<p>A useful signal, not a quality guarantee. Exports do not prove every figure was publication-ready, and the source is an early product export summary rather than a controlled study.</p></div>
+<div class="boundary"><strong>What I took forward:</strong> fast generation solved the start of the journey. The next challenge was the finishing work, and the one after that was whether any of it was worth paying for.</div></section>
+
+<section class="region frame chapter ground" id="growth">
+<div class="phase">
+<p class="eyebrow">Phase two: the growth layer</p>
+<p>Early downloads showed there was appetite. The question changed from whether people would use it to what they would pay for.</p></div>
+<div class="section-head">
+<div>
+<p class="eyebrow">The question after launch</p>
+<h2>How do you keep the first win free, and make the next step <em>feel fair?</em></h2></div>
+<p>Asking users to pay before they knew the result felt like the wrong order. So upgrades were designed around recognisable needs: cleaner outputs, more control, better formats and room to keep creating.</p></div>
+<div class="duo">
+<figure>
+<button class="zoom" type="button" aria-label="Enlarge the free result"><img src="img/ai/ai-free-result.webp" width="1224" height="1606" loading="lazy" alt="The free version of the finished GLP-1 figure, complete and usable, with a small Created with Paperpal mark in the lower corner"></button>
+<figcaption><strong>The free result is a real result.</strong> It keeps a small &#8220;Created with Paperpal&#8221; mark, and nothing else is withheld.</figcaption></figure>
+<figure>
+<button class="zoom" type="button" aria-label="Enlarge the upgrade dialog"><img src="img/ai/ai-upgrade.webp" width="1224" height="1884" loading="lazy" alt="The upgrade dialog offering Prime at 11.58 dollars a month for three times more image generation and Pro at 20.58 dollars a month for six times more, with monthly and annual options"></button>
+<figcaption><strong>Then show what removing it buys.</strong> The plan is introduced at the moment the mark becomes the thing in the way, not on arrival.</figcaption></figure></div>
+<div class="boundary"><strong>The distinction had to be carried, not announced.</strong> We took it into the result view and the Export menu, so removing the mark had a clear purpose rather than being a generic plan pitch.</div></section>
+
+<section class="annotation frame chapter">
+<div class="section-head">
+<div>
+<p class="eyebrow">Upgrade when the need shows up</p>
+<h2>A limit should explain the next choice, not <em>end the flow.</em></h2></div>
+<p>We mapped different situations to different actions: awareness before credits run low, a way to continue when they run out, a one-time booster for an occasional need, and Prime or Pro for people who create regularly.</p></div>
+<div class="duo">
+<figure>
+<button class="zoom" type="button" aria-label="Enlarge the one-time booster sheet"><img src="img/ai/ai-booster.webp" width="1230" height="2076" loading="lazy" alt="A buy one-time booster sheet offering eleven dollars enough to keep going, nineteen dollars with more usage at a better rate, and thirty-seven dollars at the best rate per figure, with the purchase valid until a stated date"></button>
+<figcaption><strong>One-time booster.</strong> For the researcher with one more figure to finish and no reason to start a subscription.</figcaption></figure>
+<figure>
+<button class="zoom" type="button" aria-label="Enlarge the plan comparison"><img src="img/ai/ai-plans.webp" width="1230" height="2076" loading="lazy" alt="An upgrade panel recommending Pro with a comparison table covering image generation, watermark removal, expert made custom illustrations, upscaling, early access, SVG export, commercial use authorisation and Canvas editing"></button>
+<figcaption><strong>Ongoing plan.</strong> The comparison table answers the question the booster raises: what would I get if I kept doing this?</figcaption></figure></div></section>
+
+<section class="wash frame chapter">
+<div class="section-head">
+<div>
+<p class="eyebrow">Charge for a job users already understand</p>
+<h2>The export menu became part of the <em>value story.</em></h2></div>
+<p>PNG access, editable export, upscaling and authorisation information all lived near the result. Premium was never presented as more features. It was tied to a specific thing the researcher needed the final image to do.</p></div>
+<div class="duo">
+<figure>
+<button class="zoom" type="button" aria-label="Enlarge the export controls"><img src="img/ai/ai-export-controls.webp" width="2771" height="1951" loading="lazy" alt="The export menu open over a finished figure, with upscale set to 300 DPI and options for PNG, editable SVG and PPTX in SVG, plus a checkbox to include an authorisation certificate"></button>
+<figcaption><strong>Export controls.</strong> Resolution, editable formats and the certificate sit together, so the paid capabilities are read as parts of one job.</figcaption></figure>
+<figure>
+<button class="zoom" type="button" aria-label="Enlarge the authorisation certificate dialog"><img src="img/ai/ai-authorization.webp" width="1930" height="1373" loading="lazy" alt="An authorisation certificate dialog explaining that publication and commercial use authorisation is not available on the free plan, and what upgrading allows"></button>
+<figcaption><strong>The premium boundary, stated plainly.</strong> It names what the free plan cannot do for the file, rather than blocking the download and leaving the reason implied.</figcaption></figure></div></section>
+
+<section class="closing" id="measured">
+<div class="frame chapter">
+<p class="eyebrow">What we could actually measure</p>
+<h2>Stronger intent, different cohorts. <em>Not a proven A/B lift.</em></h2>
+<div class="figures">
+<div><b>6.12%</b><span>7-day FTP &#183; feature cohort</span></div>
+<div><b>7.52%</b><span>7-day FTP &#183; downloaders</span></div>
+<div><b>8.17%</b><span>7-day FTP &#183; higher-credit users</span></div></div>
+<div class="margin-note">
+<p><strong>What this does not show</strong></p>
+<p>The numbers point to commercial interest, but they do not isolate the effect of the watermark, booster or paywall designs. Those are different cohorts, not a controlled comparison. I would measure each intervention separately before claiming uplift.</p></div>
+<div class="placed">
+<div>
+<h3>What I learned</h3>
+<p>The best upgrade moment begins with &#8220;I need this output to do more,&#8221; not &#8220;I hit a wall.&#8221; Every design decision in this phase came out of that one sentence: let the result be real, then price the job the researcher is actually trying to finish.</p></div>
+<div>
+<h3>Phase three</h3>
+<p>Fast generation and a fair upgrade both assume the first figure is close enough. The remaining problem is the figure that is almost right, where a researcher needs to change exactly one thing. That became Canvas.</p></div></div>
+<a class="closing-link" href="illustrate-canvas.html">Read the Canvas case study <span aria-hidden="true">&#8594;</span></a></div></section>
+</main>
+<footer class="sitefoot">
+  <div class="wrap">
+    <a class="next" href="illustrate-canvas.html">
+      <em>NEXT</em>
+      <strong>Illustrate Canvas</strong>
+    </a>
+    <div class="foot">
+      <div class="foot__c">
+        <span class="foot__k">EMAIL</span>
+        <a href="mailto:vedularahul89@gmail.com">vedularahul89@gmail.com</a>
+      </div>
+      <div class="foot__c">
+        <span class="foot__k">PHONE</span>
+        <a href="tel:+917032726918">+91 70327 26918</a>
+      </div>
+      <div class="foot__c">
+        <span class="foot__k">ELSEWHERE</span>
+        <a href="https://www.linkedin.com/in/rahulvedula/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://linktr.ee/rahul.vedula" target="_blank" rel="noopener">Linktree</a>
+        <a href="#resume">R&eacute;sum&eacute; (PDF)</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<dialog id="lightbox" aria-labelledby="dialogLabel">
+<div class="dialog-head"><span id="dialogLabel">Product screenshot</span><button id="dismiss" autofocus>Close</button></div><img id="large" alt="Enlarged product screenshot"></dialog>
+<script src="resume-gate.js" defer></script>
+</body></html>
