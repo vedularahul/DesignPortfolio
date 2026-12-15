@@ -75,3 +75,21 @@
 .closing .margin-note,
 .closing .boundary,
 .closing .placed{border-color:rgba(241,242,236,.22)}
+
+/* One tall panel read as two halves side by side, with its note beneath
+   rather than beside: at full height the panel ran the depth of the
+   column and left the text stranded next to a strip of form fields. */
+.split{margin-top:var(--cell)}
+.split .duo{margin-top:0}
+.split-note{margin-top:1.3rem;max-width:74ch}
+.split-note .eyebrow::before{content:none}
+.split-note h3{margin:.35rem 0 .55rem}
+.split-note p:not(.eyebrow){margin:0;font-size:.98rem;color:var(--ink-soft)}
+
+/* the closing fold now ends on one block, not a two-column pair */
+.closing .coda{
+  border-top:1px solid rgba(241,242,236,.22);
+  margin-top:var(--cell);padding-top:var(--cell);max-width:66ch;
+}
+.closing .coda h3{margin:0 0 .55rem}
+.closing .coda p{margin:0}
